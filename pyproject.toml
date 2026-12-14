@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lecturescribe"
+version = "1.0.0"
+description = "Speech to text in Python with open-weight models: a lecture transcriber with word timestamps, SRT/VTT subtitles, searchable notes and WER scoring. Backends: faster-whisper, Cohere Transcribe 2, Transformers and any OpenAI-compatible server."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Pardeep Patel" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["speech to text python", "speech recognition", "asr", "whisper", "faster-whisper", "cohere transcribe", "word error rate", "subtitles", "srt", "vtt"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jiwer>=3.0", "numpy"]
+whisper = ["faster-whisper>=1.2"]
+transformers = ["transformers>=4.45", "torch", "numpy"]
+cohere = ["transformers[torch,audio]>=5.27.0; python_version >= '3.11'"]
+
+[project.scripts]
+lecturescribe = "lecturescribe.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/GetProjectsIdea/Speech-To-Text-Python-Lecture-Transcriber"
+Tutorial = "https://getprojects.org/speech-to-text-python/"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lecturescribe = ["data/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

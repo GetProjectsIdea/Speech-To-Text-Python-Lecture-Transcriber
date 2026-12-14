@@ -1,0 +1,2 @@
+Binary search finds a value in a sorted array by repeatedly cutting the search range in half.
+Every step removes half of the remaining elements, so it needs about log base two of n comparisons.

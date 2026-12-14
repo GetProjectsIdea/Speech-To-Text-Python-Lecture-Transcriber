@@ -1,0 +1,2 @@
+Binary search finds the value in a sorted a ray by repeatedly cutting the search range in half.
+Every step removes half of remaining elements so it needs about logs base 2 of n comparisons.

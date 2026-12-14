@@ -1,0 +1,89 @@
+{
+ "words": [
+  {
+   "start": 0.5,
+   "end": 0.87,
+   "text": "Binary"
+  },
+  {
+   "start": 0.94,
+   "end": 1.31,
+   "text": "search"
+  },
+  {
+   "start": 1.38,
+   "end": 1.715,
+   "text": "finds"
+  },
+  {
+   "start": 1.785,
+   "end": 1.98,
+   "text": "a"
+  },
+  {
+   "start": 2.05,
+   "end": 2.385,
+   "text": "value"
+  },
+  {
+   "start": 2.455,
+   "end": 2.685,
+   "text": "in"
+  },
+  {
+   "start": 2.755,
+   "end": 2.95,
+   "text": "a"
+  },
+  {
+   "start": 3.02,
+   "end": 3.39,
+   "text": "sorted"
+  },
+  {
+   "start": 3.46,
+   "end": 3.795,
+   "text": "array."
+  },
+  {
+   "start": 4.415,
+   "end": 4.75,
+   "text": "Every"
+  },
+  {
+   "start": 4.82,
+   "end": 5.12,
+   "text": "step"
+  },
+  {
+   "start": 5.19,
+   "end": 5.595,
+   "text": "removes"
+  },
+  {
+   "start": 5.665,
+   "end": 5.965,
+   "text": "half"
+  },
+  {
+   "start": 6.035,
+   "end": 6.265,
+   "text": "of"
+  },
+  {
+   "start": 6.335,
+   "end": 6.6,
+   "text": "the"
+  },
+  {
+   "start": 6.67,
+   "end": 7.145,
+   "text": "remaining"
+  },
+  {
+   "start": 7.215,
+   "end": 7.655,
+   "text": "elements."
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+Good morning everyone. Today we are going to study binary search, one of the most useful algorithms in computer science. Binary search finds a value in a sorted array by repeatedly cutting the search range in half.
+
+Let us start with the idea. Imagine a dictionary with one thousand pages. You do not read every page from the beginning. You open the book near the middle, check the word on that page and decide whether your word comes before or after it. Then you ignore the half that cannot contain the answer.
+
+The algorithm keeps two indexes, low and high. While low is less than or equal to high, we compute the middle index. If the middle element equals the target, we return its position. If the target is larger, we move low to middle plus one. Otherwise we move high to middle minus one. When the range becomes empty, the target is not in the array.
+
+Now the complexity. Every step removes half of the remaining elements, so binary search needs about log base two of n comparisons. For one million elements that is only twenty comparisons. Linear search might need one million. This is why binary search is used inside databases, file systems and the standard libraries of most programming languages.
+
+There are two common mistakes. The first is forgetting that the array must be sorted. The second is an off by one error when updating low and high, which can create an infinite loop. Always test the empty array, a single element and a target that is smaller or larger than every element.
+
+For homework, write binary search in Python, then modify it to return the first position of a repeated value. Next week we will use the same idea to find the square root of a number. Thank you, and see you in the next lecture.
