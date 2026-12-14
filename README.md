@@ -47,6 +47,16 @@ chunks: 5 (4 cut inside silence)
 search 'binary search': 5 hits at 00:04, 00:09, 01:17, 01:29, 02:03
 ```
 
+## Screenshots
+
+![lecturescribe pipeline: prepare, find silences, plan chunks, transcribe, stitch, segment](docs/screenshots/architecture.webp)
+
+![Offline demo and a real comparison of Whisper and Cohere Transcribe 2 models](docs/screenshots/cli-terminal.webp)
+
+![SRT subtitles, phrase search and WER on real speech](docs/screenshots/subtitles-search-wer.webp)
+
+![Word error rate on real speech for five open-weight models](docs/screenshots/wer-comparison.webp)
+
 ## Transcribe a real lecture
 
 ```bash
