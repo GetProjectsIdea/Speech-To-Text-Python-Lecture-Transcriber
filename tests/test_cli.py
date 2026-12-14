@@ -66,6 +66,14 @@ def test_transcribe_with_mock(setup, capsys):
         assert (tmp / "out" / f"lecture.{ext}").exists()
 
 
+def test_transcribe_silence_threshold_option(setup, capsys):
+    tmp, wav, script, _ = setup
+    main(["transcribe", str(wav), "-b", "mock", "--script", str(script), "-o", str(tmp / "s"), "-f", "json",
+          "--silence-db", "-120", "-q"])
+    t = Transcript.load(tmp / "s" / "lecture.json")
+    assert t.meta["silence_cuts"] == 0          # nothing is quieter than -120 dBFS, so chunks overlap instead
+
+
 def test_transcribe_formats_and_stem(setup):
     tmp, wav, script, _ = setup
     main(["transcribe", str(wav), "-b", "mock", "--script", str(script), "-o", str(tmp / "o"), "-f", "srt",

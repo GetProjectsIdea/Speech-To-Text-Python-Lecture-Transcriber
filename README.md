@@ -33,7 +33,7 @@ cd Speech-To-Text-Python-Lecture-Transcriber
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 lecturescribe demo                                     # synthetic lecture, two simulated models
-python -m pytest                                       # 393 tests, all offline
+python -m pytest                                       # 394 tests, all offline
 ```
 
 Demo output (the two models are **simulated** by a mock backend; their WER is not a measurement of any real model):
@@ -117,7 +117,7 @@ lecturescribe convert out/lecture.json --to vtt
 ## How long recordings are handled
 
 1. Convert to 16 kHz mono WAV (ffmpeg) only when needed.
-2. Measure loudness in 30 ms frames while streaming the file, and find silences (below -40 dBFS for at least 0.4 s).
+2. Measure loudness in 30 ms frames while streaming the file, and find silences (below -40 dBFS for at least 0.4 s; use `--silence-db -35` in a noisy room).
 3. Plan 30 s chunks; snap each cut to the latest silence in the last 6 s, otherwise overlap chunks by 2 s.
 4. Transcribe each chunk, shift its word times by the chunk start, and stitch: inside an overlap a word is kept from the chunk where its midpoint falls, and exact seam duplicates are dropped.
 5. Regroup words into subtitle cues (at most 84 characters and 7 s, break on pauses, sentence ends, or the last comma).
@@ -153,7 +153,7 @@ src/lecturescribe/
   demo.py        synthetic lecture and simulated models
   cli.py         the lecturescribe command
 scripts/make_librispeech_sample.py   real speech sample with a reference transcript
-tests/           393 offline tests (no model download, no network)
+tests/           394 offline tests (no model download, no network)
 docs/            how it works, sample results, screenshots
 ```
 

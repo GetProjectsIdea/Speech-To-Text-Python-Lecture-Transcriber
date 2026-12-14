@@ -107,7 +107,7 @@ def cmd_transcribe(a: argparse.Namespace) -> int:
                            vad=a.vad, mode=a.mode, url=a.url, api_key_env=a.api_key_env, script=a.script,
                            error_rate=a.error_rate)
     print(f"transcribing {a.audio} with {backend.describe()}", file=sys.stderr)
-    t = transcribe_file(a.audio, backend, a.language, a.chunk, a.overlap, progress=_progress(a.quiet))
+    t = transcribe_file(a.audio, backend, a.language, a.chunk, a.overlap, a.silence_db, progress=_progress(a.quiet))
     if a.reference:
         r = wer(load_text(a.reference), t.text)
         t.meta["wer"] = r.to_dict()
@@ -130,7 +130,7 @@ def cmd_compare(a: argparse.Namespace) -> int:
         try:
             b = make_backend(name, model, device=a.device, compute_type=a.compute_type, script=a.script,
                              error_rate=a.error_rate)
-            t = transcribe_file(a.audio, b, a.language, a.chunk, a.overlap, progress=_progress(a.quiet))
+            t = transcribe_file(a.audio, b, a.language, a.chunk, a.overlap, a.silence_db, progress=_progress(a.quiet))
         except (BackendError, AudioError) as e:
             print(f"{spec}: {e}", file=sys.stderr)
             rows.append({"model": spec, "error": str(e)})
@@ -271,6 +271,8 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--language", help="language code such as en, hi, fr (default: auto-detect)")
         p.add_argument("--chunk", type=float, default=30.0, help="chunk length in seconds, 0 = no chunking")
         p.add_argument("--overlap", type=float, default=2.0, help="overlap between chunks when no silence is near")
+        p.add_argument("--silence-db", type=float, default=-40.0,
+                       help="frames quieter than this (dBFS) count as silence; raise to -35 for noisy rooms")
         p.add_argument("--device", help="faster-whisper: auto, cpu or cuda")
         p.add_argument("--compute-type", help="faster-whisper: int8, float16, default ...")
         p.add_argument("--script", help="mock backend: JSON list of timed words")
